@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --islamic-green: #1B4332;
+  --islamic-green-light: #2D6A4F;
+  --islamic-green-dark: #0B2619;
+  --gold: #D4AF37;
+  --gold-light: #E8D48B;
+  --bg: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+/* RTL text utility */
+.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--islamic-green-light);
+  border-radius: 4px;
+}
+
+/* Card hover animation */
+.masail-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.masail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(27, 67, 50, 0.15);
+}
+
+/* Category badge */
+.category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+  color: white;
+}
+
+/* Gold accent border */
+.gold-border {
+  border-image: linear-gradient(to right, var(--gold), var(--gold-light)) 1;
+}
+
+/* Animated gradient header */
+.header-gradient {
+  background: linear-gradient(135deg, var(--islamic-green-dark), var(--islamic-green), var(--islamic-green-light));
+}
+
+/* Search bar glow effect */
+.search-glow:focus-within {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Pulse animation for loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* AI badge styling */
+.ai-badge {
+  background: linear-gradient(135deg, #FF6B35, #FF8F61);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Islamic pattern decoration */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
